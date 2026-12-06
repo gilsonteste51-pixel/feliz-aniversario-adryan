@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff6b9d" />
+  <title>Feliz aniversário, gordin! 🐾🎂</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Camada global de confetes para o modo Festa e conquistas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Container principal responsivo sem rolagem horizontal -->
+  <div id="app" class="app-shell">
+    <!-- BARRA SUPERIOR (HUD) -->
+    <header class="top-hud">
+      <div class="hud-left">
+        <div class="level-badge" id="level-badge" title="Nível do Adryan">
+          <span class="level-star">⭐</span>
+          <div class="level-info">
+            <span class="level-num" id="level-num">Nv. 1</span>
+            <div class="xp-bar-bg">
+              <div class="xp-bar-fill" id="xp-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="coin-pill" id="coin-pill" title="Suas moedas">
+          <span class="coin-icon">🪙</span>
+          <span id="coin-count">120</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="icon-btn party-btn" id="btn-party" title="Modo Festa de Aniversário!" aria-label="Ativar Festa de Aniversário">
+          <span class="btn-emoji">🎂</span>
+          <span class="btn-label">Festa!</span>
+        </button>
+        <button class="icon-btn gift-btn" id="btn-calendar" title="Presentes de Aniversário" aria-label="Calendário de Presentes">
+          <span class="btn-emoji">🎁</span>
+          <span class="notif-dot hidden" id="calendar-dot"></span>
+        </button>
+        <button class="icon-btn" id="btn-shop" title="Loja e Roupas" aria-label="Abrir Loja">
+          <span class="btn-emoji">🛍️</span>
+        </button>
+        <button class="icon-btn" id="btn-achievements" title="Conquistas" aria-label="Ver Conquistas">
+          <span class="btn-emoji">🏆</span>
+        </button>
+        <button class="icon-btn" id="btn-sound" title="Ativar/Desativar Som" aria-label="Som">
+          <span class="btn-emoji" id="sound-icon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- BARRA DE NECESSIDADES (ESTILO POU) -->
+    <section class="needs-bar" aria-label="Necessidades do mascote">
+      <button class="need-item" data-room="cozinha" title="Fome — toque para ir à Cozinha">
+        <div class="need-ring" id="ring-hunger">
+          <span class="need-emoji">🍗</span>
+        </div>
+        <span class="need-label">Fome</span>
+        <span class="need-pct" id="pct-hunger">100%</span>
+      </button>
+      <button class="need-item" data-room="banheiro" title="Higiene — toque para dar banho">
+        <div class="need-ring" id="ring-hygiene">
+          <span class="need-emoji">🫧</span>
+        </div>
+        <span class="need-label">Banho</span>
+        <span class="need-pct" id="pct-hygiene">100%</span>
+      </button>
+      <button class="need-item" data-room="quarto" title="Energia — toque para dormir">
+        <div class="need-ring" id="ring-energy">
+          <span class="need-emoji">💤</span>
+        </div>
+        <span class="need-label">Sono</span>
+        <span class="need-pct" id="pct-energy">100%</span>
+      </button>
+      <button class="need-item" data-room="sala" title="Diversão — toque para brincar">
+        <div class="need-ring" id="ring-fun">
+          <span class="need-emoji">🎾</span>
+        </div>
+        <span class="need-label">Diversão</span>
+        <span class="need-pct" id="pct-fun">100%</span>
+      </button>
+      <button class="need-item" data-room="medico" title="Saúde — toque para ir ao Médico">
+        <div class="need-ring" id="ring-health">
+          <span class="need-emoji">❤️</span>
+        </div>
+        <span class="need-label">Saúde</span>
+        <span class="need-pct" id="pct-health">100%</span>
+      </button>
+    </section>
+
+    <!-- PALCO PRINCIPAL DO CÔMODO -->
+    <main class="room-stage theme-classic room-sala" id="room-stage">
+      <!-- Decoração de fundo do cômodo (estrelas, bandeirinhas, janela, chão) -->
+      <div class="room-bg-decor" id="room-bg-decor" aria-hidden="true">
+        <div class="room-window" id="room-window"></div>
+        <div class="bunting-flags hidden" id="bunting-flags">
+          <span>🎊</span><span>🎈</span><span>🎉</span><span>⭐</span><span>🎈</span><span>🎊</span>
+        </div>
+        <div class="night-overlay" id="night-overlay">
+          <div class="stars-layer"></div>
+          <div class="moon-decor">🌙</div>
+        </div>
+        <div class="room-floor" id="room-floor"></div>
+      </div>
+
+      <!-- Faixa superior do cômodo: título + contagem de aniversário -->
+      <div class="stage-top-strip">
+        <div class="room-title-pill" id="room-title-pill">🏠 Sala do Adryan</div>
+        <button class="bday-countdown-pill" id="bday-countdown-pill" title="Clique para iniciar a Festa!">
+          🎂 <span id="bday-countdown-text">Feliz aniversário, gordin!</span>
+        </button>
+      </div>
+
+      <!-- Banner especial quando o Modo Festa está ativo -->
+      <div class="party-banner hidden" id="party-banner">
+        <h1 class="party-headline">🎉 Feliz aniversário, gordin! 🎂</h1>
+        <p class="party-sub" id="party-sub">Toque nas velas para soprar e fazer um pedido!</p>
+      </div>
+
+      <!-- Balão de humor / fala do Adryan -->
+      <div class="mood-bubble" id="mood-bubble">
+        <span id="mood-text">Au au! Tô felizão! 🐾</span>
+      </div>
+
+      <!-- Área interativa do protagonista (Adryan Buldogue) -->
+      <div class="pet-arena" id="pet-arena">
+        <!-- Bola interativa na sala -->
+        <button class="play-ball hidden" id="play-ball" aria-label="Jogar bolinha para o Adryan" title="Toque para brincar!">⚽</button>
+
+        <!-- Container do personagem Adryan + corpo de buldogue -->
+        <div class="pet-wrapper" id="pet-wrapper" role="button" tabindex="0" aria-label="Adryan buldogue — toque ou passe o dedo para fazer carinho">
+          <!-- Camada de sombra no chão -->
+          <div class="pet-shadow"></div>
+
+          <!-- Corpo SVG do cachorrinho buldogue + roupas -->
+          <div class="bulldog-body-layer" id="bulldog-body-layer"></div>
+
+          <!-- Cabeça EXATA do Adryan (imagens originais) -->
+          <div class="adryan-head-layer" id="adryan-head-layer">
+            <img
+              id="adryan-face-img"
+              src="assets/adryan/feliz.png"
+              alt="Adryan buldogue"
+              draggable="false"
+            />
+            <!-- Acessórios de cabeça (chapéus e óculos) -->
+            <div class="hat-slot" id="hat-slot" aria-hidden="true"></div>
+            <div class="glasses-slot" id="glasses-slot" aria-hidden="true"></div>
+          </div>
+
+          <!-- Coleira / gravata / bandana em primeiro plano abraçando o pescoço -->
+          <div class="bulldog-collar-layer" id="bulldog-collar-layer" aria-hidden="true"></div>
+
+          <!-- Camadas de estado visual (sujeira, espuma, febre, efeitos flutuantes) -->
+          <div class="dirt-layer hidden" id="dirt-layer" aria-hidden="true">
+            <span class="dirt-spot d1"></span>
+            <span class="dirt-spot d2"></span>
+            <span class="dirt-spot d3"></span>
+            <span class="dirt-fly">🪰</span>
+          </div>
+          <div class="bubbles-layer" id="bubbles-layer" aria-hidden="true"></div>
+          <div class="sick-layer hidden" id="sick-layer" aria-hidden="true">
+            <span class="thermometer-badge">🌡️</span>
+          </div>
+          <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+        </div>
+
+        <!-- Bolo interativo no Modo Festa -->
+        <div class="birthday-cake-stage hidden" id="birthday-cake-stage">
+          <button class="cake-interactive" id="cake-interactive" aria-label="Soprar velas do bolo de aniversário">
+            <div class="candles-row" id="candles-row">
+              <div class="candle"><span class="flame">🔥</span><span class="wax"></span></div>
+              <div class="candle"><span class="flame">🔥</span><span class="wax"></span></div>
+              <div class="candle"><span class="flame">🔥</span><span class="wax"></span></div>
+              <div class="candle"><span class="flame">🔥</span><span class="wax"></span></div>
+              <div class="candle"><span class="flame">🔥</span><span class="wax"></span></div>
+            </div>
+            <div class="cake-body">
+              <div class="cake-icing"></div>
+              <div class="cake-tier-top"></div>
+              <div class="cake-tier-bottom">
+                <span class="cake-label">GORDIN</span>
+              </div>
+              <div class="cake-plate"></div>
+            </div>
+          </button>
+          <div class="party-controls">
+            <button class="primary-btn pulse-btn" id="btn-blow-candles">💨 Soprar Velas!</button>
+            <button class="secondary-btn" id="btn-eat-cake">🍰 Dar Fatia</button>
+            <button class="ghost-btn" id="btn-exit-party">Encerrar Festa</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bandeja contextual do cômodo ativo -->
+      <div class="room-tray" id="room-tray"></div>
+
+      <!-- Item sendo arrastado (comida, esponja, chuveiro, remédio) -->
+      <div class="drag-ghost hidden" id="drag-ghost" aria-hidden="true"></div>
+    </main>
+
+    <!-- NAVEGAÇÃO INFERIOR DE CÔMODOS -->
+    <nav class="bottom-nav" aria-label="Cômodos e Mini Jogos">
+      <button class="nav-btn" data-room="cozinha">
+        <span class="nav-emoji">🍽️</span>
+        <span class="nav-text">Cozinha</span>
+      </button>
+      <button class="nav-btn" data-room="banheiro">
+        <span class="nav-emoji">🛁</span>
+        <span class="nav-text">Banho</span>
+      </button>
+      <button class="nav-btn" data-room="quarto">
+        <span class="nav-emoji">🛏️</span>
+        <span class="nav-text">Quarto</span>
+      </button>
+      <button class="nav-btn active" data-room="sala">
+        <span class="nav-emoji">🏠</span>
+        <span class="nav-text">Sala</span>
+      </button>
+      <button class="nav-btn" data-room="medico">
+        <span class="nav-emoji">🩺</span>
+        <span class="nav-text">Médico</span>
+      </button>
+      <button class="nav-btn nav-games" id="btn-open-games">
+        <span class="nav-emoji">🎮</span>
+        <span class="nav-text">Jogos</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- TOAST DE NOTIFICAÇÕES -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- MODAL: CENTRAL DE MINI JOGOS -->
+  <div class="modal-backdrop hidden" id="modal-games" role="dialog" aria-modal="true" aria-labelledby="games-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="games-modal-title">🎮 Mini Jogos do Gordin</h2>
+        <button class="close-btn" data-close="modal-games" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Jogue com o Adryan buldogue, bata recordes e ganhe moedas para a loja!</p>
+        <div class="games-grid">
+          <div class="game-card">
+            <div class="game-card-icon">🍔</div>
+            <h3>Chuva de Petiscos</h3>
+            <p>Arraste ou mova o Adryan para pegar as comidas deliciosas e desviar das coisas nojentas!</p>
+            <div class="game-best">🏆 Recorde: <strong id="best-fooddrop">0</strong></div>
+            <button class="primary-btn full-w" data-start-game="fooddrop">Jogar Agora</button>
+          </div>
+          <div class="game-card">
+            <div class="game-card-icon">🦴</div>
+            <h3>Pula, Gordin!</h3>
+            <p>Toque ou clique para pular (e dar pulo duplo!) sobre obstáculos e coletar ossos dourados!</p>
+            <div class="game-best">🏆 Recorde: <strong id="best-runner">0</strong></div>
+            <button class="primary-btn full-w" data-start-game="runner">Jogar Agora</button>
+          </div>
+          <div class="game-card">
+            <div class="game-card-icon">🎵</div>
+            <h3>Ritmo da Festa</h3>
+            <p>Toque no momento exato quando os ícones da festa entrarem no alvo dourado para fazer combos!</p>
+            <div class="game-best">🏆 Recorde: <strong id="best-rhythm">0</strong></div>
+            <button class="primary-btn full-w" data-start-game="rhythm">Jogar Agora</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY DE MINI JOGO ATIVO -->
+  <div class="minigame-overlay hidden" id="minigame-overlay" role="dialog" aria-modal="true">
+    <div class="mg-header">
+      <button class="mg-exit-btn" id="btn-mg-exit">← Sair</button>
+      <div class="mg-title" id="mg-title">Mini Jogo</div>
+      <div class="mg-stats">
+        <span class="mg-pill">⭐ <strong id="mg-score">0</strong></span>
+        <span class="mg-pill" id="mg-lives-pill">❤️❤️❤️</span>
+      </div>
+    </div>
+
+    <div class="mg-canvas-wrap" id="mg-canvas-wrap">
+      <canvas id="mg-canvas"></canvas>
+
+      <!-- Botão grande de ação tátil (usado em Pula Gordin / Ritmo) -->
+      <div class="mg-touch-controls hidden" id="mg-touch-controls"></div>
+
+      <!-- Tela de fim de jogo -->
+      <div class="mg-gameover hidden" id="mg-gameover">
+        <div class="mg-gameover-card">
+          <h3 id="mg-over-title">Mandou bem, Gordin! 🎉</h3>
+          <div class="mg-over-score">Pontuação: <strong id="mg-final-score">0</strong></div>
+          <div class="mg-over-record hidden" id="mg-new-record">✨ NOVO RECORDE! ✨</div>
+          <div class="mg-over-coins">Recompensa: <strong>+<span id="mg-coins-earned">0</span> 🪙</strong></div>
+          <div class="mg-over-actions">
+            <button class="primary-btn" id="btn-mg-retry">🔄 Jogar de Novo</button>
+            <button class="secondary-btn" id="btn-mg-back">🏠 Voltar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mg-hint" id="mg-hint">Dica de controle</div>
+  </div>
+
+  <!-- MODAL: LOJA E GUARDA-ROUPA -->
+  <div class="modal-backdrop hidden" id="modal-shop" role="dialog" aria-modal="true" aria-labelledby="shop-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="shop-modal-title">🛍️ Loja do Gordin</h2>
+        <div class="modal-coins">🪙 <span id="shop-coin-count">0</span></div>
+        <button class="close-btn" data-close="modal-shop" aria-label="Fechar">✕</button>
+      </div>
+      <div class="shop-tabs" id="shop-tabs">
+        <button class="tab-btn active" data-tab="hats">🎩 Chapéus</button>
+        <button class="tab-btn" data-tab="glasses">🕶️ Óculos</button>
+        <button class="tab-btn" data-tab="outfits">👕 Roupas</button>
+        <button class="tab-btn" data-tab="themes">🎨 Cômodos</button>
+        <button class="tab-btn" data-tab="foods">🍕 Comidas</button>
+      </div>
+      <div class="modal-body">
+        <div class="shop-grid" id="shop-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CALENDÁRIO DE ANIVERSÁRIO (PRESENTES DIÁRIOS) -->
+  <div class="modal-backdrop hidden" id="modal-calendar" role="dialog" aria-modal="true" aria-labelledby="calendar-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="calendar-modal-title">🎁 Calendário de Aniversário</h2>
+        <button class="close-btn" data-close="modal-calendar" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Volte todos os dias para abrir um presente especial da semana de aniversário do Gordin!</p>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONQUISTAS -->
+  <div class="modal-backdrop hidden" id="modal-achievements" role="dialog" aria-modal="true" aria-labelledby="ach-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="ach-modal-title">🏆 Conquistas do Adryan</h2>
+        <button class="close-btn" data-close="modal-achievements" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="achievements-list" id="achievements-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts organizados em ordem modular -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/party.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
