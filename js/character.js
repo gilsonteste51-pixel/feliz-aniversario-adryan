@@ -21,6 +21,228 @@ window.AdryanCharacter = (function () {
   });
 
   /**
+   * Paleta e detalhes das camisas de futebol (Palmeiras + Seleções).
+   */
+  const JERSEYS = {
+    jersey_palmeiras: {
+      base: '#006437',
+      sleeve: '#00512c',
+      stroke: '#00381e',
+      collar: '#ffffff',
+      cuff: '#ffffff',
+      label: 'PALMEIRAS',
+      labelColor: '#ffffff',
+      crestBg: '#006437',
+      crestRing: '#ffffff',
+      crestText: 'P',
+      crestColor: '#ffffff',
+      star: '#e03131',
+      stripe: 'palmeiras',
+    },
+    jersey_brasil: {
+      base: '#ffdf00',
+      sleeve: '#f5cc00',
+      stroke: '#006837',
+      collar: '#009c3b',
+      cuff: '#009c3b',
+      label: 'BRASIL',
+      labelColor: '#006837',
+      crestBg: '#009c3b',
+      crestRing: '#002776',
+      crestText: '★',
+      crestColor: '#ffdf00',
+      star: '#009c3b',
+      stripe: 'brasil',
+    },
+    jersey_argentina: {
+      base: '#ffffff',
+      sleeve: '#74acdf',
+      stroke: '#2c5e8a',
+      collar: '#74acdf',
+      cuff: '#74acdf',
+      label: 'ARG',
+      labelColor: '#1d4f7a',
+      crestBg: '#74acdf',
+      crestRing: '#ffd43b',
+      crestText: '☀',
+      crestColor: '#ffd43b',
+      star: '#f59f00',
+      stripe: 'argentina',
+    },
+    jersey_portugal: {
+      base: '#c8102e',
+      sleeve: '#a60d26',
+      stroke: '#6e0819',
+      collar: '#006600',
+      cuff: '#006600',
+      label: 'PORTUGAL',
+      labelColor: '#ffd43b',
+      crestBg: '#006600',
+      crestRing: '#ffd43b',
+      crestText: '✦',
+      crestColor: '#ffd43b',
+      star: '#ffd43b',
+      stripe: 'portugal',
+    },
+    jersey_franca: {
+      base: '#002395',
+      sleeve: '#001a70',
+      stroke: '#00104a',
+      collar: '#ed2939',
+      cuff: '#ffffff',
+      label: 'FRANCE',
+      labelColor: '#ffffff',
+      crestBg: '#002395',
+      crestRing: '#ffd43b',
+      crestText: '★',
+      crestColor: '#ffd43b',
+      star: '#ffd43b',
+      stripe: 'franca',
+    },
+    jersey_espanha: {
+      base: '#c60b1e',
+      sleeve: '#a30818',
+      stroke: '#6e0510',
+      collar: '#ffc400',
+      cuff: '#ffc400',
+      label: 'ESPAÑA',
+      labelColor: '#ffc400',
+      crestBg: '#ffc400',
+      crestRing: '#8a0010',
+      crestText: '👑',
+      crestColor: '#8a0010',
+      star: '#ffc400',
+      stripe: 'espanha',
+    },
+    jersey_alemanha: {
+      base: '#f8f9fa',
+      sleeve: '#e9ecef',
+      stroke: '#212529',
+      collar: '#212529',
+      cuff: '#212529',
+      label: 'GER',
+      labelColor: '#212529',
+      crestBg: '#212529',
+      crestRing: '#ffd43b',
+      crestText: '★',
+      crestColor: '#ffffff',
+      star: '#212529',
+      stripe: 'alemanha',
+    },
+    jersey_italia: {
+      base: '#0064aa',
+      sleeve: '#00508a',
+      stroke: '#00365e',
+      collar: '#ffffff',
+      cuff: '#009246',
+      label: 'ITALIA',
+      labelColor: '#ffffff',
+      crestBg: '#009246',
+      crestRing: '#ffd43b',
+      crestText: 'IT',
+      crestColor: '#ffffff',
+      star: '#ffd43b',
+      stripe: 'italia',
+    },
+  };
+
+  function buildFootballJerseySVG(outfitId) {
+    const j = JERSEYS[outfitId];
+    if (!j) return '';
+
+    let patternDetails = '';
+    if (j.stripe === 'argentina') {
+      patternDetails = `
+        <rect x="78" y="54" width="22" height="96" fill="#74acdf" opacity="0.92"/>
+        <rect x="119" y="54" width="22" height="96" fill="#74acdf" opacity="0.92"/>
+        <rect x="160" y="54" width="22" height="96" fill="#74acdf" opacity="0.92"/>
+      `;
+    } else if (j.stripe === 'alemanha') {
+      patternDetails = `
+        <rect x="46" y="82" width="168" height="9" fill="#212529"/>
+        <rect x="46" y="91" width="168" height="9" fill="#dd0000"/>
+        <rect x="46" y="100" width="168" height="9" fill="#ffce00"/>
+      `;
+    } else if (j.stripe === 'portugal') {
+      patternDetails = `
+        <polygon points="46,112 214,82 214,154 46,154" fill="#006600" opacity="0.92"/>
+      `;
+    } else if (j.stripe === 'palmeiras') {
+      patternDetails = `
+        <path d="M 56 58 L 204 58 L 194 146 L 66 146 Z" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.18"/>
+        <line x1="94" y1="54" x2="94" y2="148" stroke="#ffffff" stroke-width="2" opacity="0.12"/>
+        <line x1="130" y1="54" x2="130" y2="148" stroke="#ffffff" stroke-width="2" opacity="0.12"/>
+        <line x1="166" y1="54" x2="166" y2="148" stroke="#ffffff" stroke-width="2" opacity="0.12"/>
+      `;
+    } else if (j.stripe === 'brasil') {
+      patternDetails = `
+        <path d="M 54 134 Q 130 148 206 134" fill="none" stroke="#009c3b" stroke-width="5"/>
+      `;
+    } else if (j.stripe === 'franca') {
+      patternDetails = `
+        <rect x="46" y="132" width="168" height="5" fill="#ffffff"/>
+        <rect x="46" y="137" width="168" height="5" fill="#ed2939"/>
+      `;
+    } else if (j.stripe === 'espanha') {
+      patternDetails = `
+        <rect x="52" y="54" width="10" height="94" fill="#ffc400"/>
+        <rect x="198" y="54" width="10" height="94" fill="#ffc400"/>
+      `;
+    } else if (j.stripe === 'italia') {
+      patternDetails = `
+        <rect x="46" y="130" width="168" height="4" fill="#009246"/>
+        <rect x="46" y="134" width="168" height="4" fill="#ffffff"/>
+        <rect x="46" y="138" width="168" height="4" fill="#ce2b37"/>
+      `;
+    }
+
+    const labelY = j.stripe === 'alemanha' ? 127 : 124;
+
+    return `
+      <g>
+        <defs>
+          <clipPath id="jerseyClip_${outfitId}">
+            <path d="M 56 50 Q 130 68 204 50 L 214 142 Q 130 162 46 142 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Mangas da camisa -->
+        <path d="M 58 52 Q 40 76 45 99 L 70 103 L 75 64 Z" fill="${j.sleeve}" stroke="${j.stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M 45 94 L 70 98" stroke="${j.cuff}" stroke-width="4.5" stroke-linecap="round"/>
+
+        <path d="M 202 52 Q 220 76 215 99 L 190 103 L 185 64 Z" fill="${j.sleeve}" stroke="${j.stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M 215 94 L 190 98" stroke="${j.cuff}" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- Corpo principal da camisa -->
+        <path d="M 56 50 Q 130 68 204 50 L 214 142 Q 130 162 46 142 Z"
+              fill="${j.base}" stroke="${j.stroke}" stroke-width="3" stroke-linejoin="round"/>
+
+        <!-- Listras / faixas recortadas dentro da camisa -->
+        <g clip-path="url(#jerseyClip_${outfitId})">
+          ${patternDetails}
+        </g>
+
+        <!-- Contorno limpo por cima -->
+        <path d="M 56 50 Q 130 68 204 50 L 214 142 Q 130 162 46 142 Z"
+              fill="none" stroke="${j.stroke}" stroke-width="3" stroke-linejoin="round"/>
+
+        <!-- Escudo no peito esquerdo + estrela -->
+        <g transform="translate(158, 86)">
+          <circle cx="0" cy="-15" r="3.4" fill="${j.star}"/>
+          <circle cx="0" cy="0" r="11.5" fill="${j.crestBg}" stroke="${j.crestRing}" stroke-width="2.4"/>
+          <text x="0" y="4" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="11" fill="${j.crestColor}">${j.crestText}</text>
+        </g>
+
+        <!-- Número 10 discreto no peito direito -->
+        <text x="98" y="92" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="16" fill="${j.labelColor}" opacity="0.92">10</text>
+
+        <!-- Nome do time / seleção -->
+        <text x="130" y="${labelY}" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="14" letter-spacing="1" fill="${j.labelColor}">${j.label}</text>
+      </g>
+    `;
+  }
+
+  /**
    * Corpo do cachorrinho buldogue (camada atrás da cabeça: ombros largos,
    * barriguinha creme, patinhas gordinhas, rabinho abanando e roupas).
    * viewBox="0 0 260 200" — pescoço centrado em x=130, y=38..52.
@@ -34,17 +256,19 @@ window.AdryanCharacter = (function () {
                  fill="url(#capeGrad)" stroke="#8a1220" stroke-width="3.2" />`
         : '';
 
-    const vipShirt =
-      outfitId === 'vip_shirt'
-        ? `
-          <path d="M 56 54 Q 130 74 204 54 L 214 140 Q 130 162 46 140 Z"
-                fill="url(#shirtGrad)" stroke="#18427a" stroke-width="3.2" />
-          <path d="M 56 54 Q 44 76 48 96 L 72 100 L 76 66 Z" fill="#1c7ed6" stroke="#18427a" stroke-width="2.5"/>
-          <path d="M 204 54 Q 216 76 212 96 L 188 100 L 184 66 Z" fill="#1c7ed6" stroke="#18427a" stroke-width="2.5"/>
-          <text x="130" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="19" fill="#ffd43b">GORDIN</text>
-          <text x="130" y="126" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="12" fill="#ffffff" letter-spacing="2">VIP ★</text>
-        `
-        : '';
+    let torsoOutfit = '';
+    if (outfitId === 'vip_shirt') {
+      torsoOutfit = `
+        <path d="M 56 54 Q 130 74 204 54 L 214 140 Q 130 162 46 140 Z"
+              fill="url(#shirtGrad)" stroke="#18427a" stroke-width="3.2" />
+        <path d="M 56 54 Q 44 76 48 96 L 72 100 L 76 66 Z" fill="#1c7ed6" stroke="#18427a" stroke-width="2.5"/>
+        <path d="M 204 54 Q 216 76 212 96 L 188 100 L 184 66 Z" fill="#1c7ed6" stroke="#18427a" stroke-width="2.5"/>
+        <text x="130" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="19" fill="#ffd43b">GORDIN</text>
+        <text x="130" y="126" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="12" fill="#ffffff" letter-spacing="2">VIP ★</text>
+      `;
+    } else if (JERSEYS[outfitId]) {
+      torsoOutfit = buildFootballJerseySVG(outfitId);
+    }
 
     return `
       <svg viewBox="0 0 260 200" class="bulldog-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -107,8 +331,8 @@ window.AdryanCharacter = (function () {
         <!-- Sombrinha suave sob o queixo/pescoço para dar profundidade natural -->
         <ellipse cx="130" cy="48" rx="44" ry="14" fill="#6d3a1a" opacity="0.28"/>
 
-        <!-- Camiseta VIP (se equipada) -->
-        ${vipShirt}
+        <!-- Camiseta / Camisa de Futebol (se equipada) -->
+        ${torsoOutfit}
 
         <!-- Patinhas dianteiras robustas de buldogue -->
         <g>
@@ -135,7 +359,13 @@ window.AdryanCharacter = (function () {
    */
   function buildCollarOverlaySVG(outfitId = 'collar_red') {
     let neckwear = '';
-    switch (outfitId) {
+    if (JERSEYS[outfitId]) {
+      const j = JERSEYS[outfitId];
+      neckwear = `
+        <path d="M 76 38 Q 130 62 184 38" fill="none" stroke="${j.stroke}" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 78 38 Q 130 60 182 38" fill="none" stroke="${j.collar}" stroke-width="9" stroke-linecap="round"/>
+      `;
+    } else switch (outfitId) {
       case 'bowtie':
         neckwear = `
           <path d="M 78 38 Q 130 62 182 38" fill="none" stroke="#c92a2a" stroke-width="11" stroke-linecap="round"/>
@@ -491,6 +721,31 @@ window.AdryanCharacter = (function () {
       ctx.font = '900 8px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('GORDIN', 0, 30);
+    } else if (JERSEYS[outfitId]) {
+      const j = JERSEYS[outfitId];
+      ctx.fillStyle = j.base;
+      ctx.strokeStyle = j.stroke;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.ellipse(0, 27, 27, 19, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      if (j.stripe === 'argentina') {
+        ctx.fillStyle = '#74acdf';
+        ctx.fillRect(-13, 12, 6, 30);
+        ctx.fillRect(7, 12, 6, 30);
+      } else if (j.stripe === 'alemanha') {
+        ctx.fillStyle = '#212529';
+        ctx.fillRect(-24, 21, 48, 3);
+        ctx.fillStyle = '#dd0000';
+        ctx.fillRect(-24, 24, 48, 3);
+        ctx.fillStyle = '#ffce00';
+        ctx.fillRect(-24, 27, 48, 3);
+      }
+      ctx.fillStyle = j.labelColor;
+      ctx.font = '900 7.5px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(j.label.slice(0, 9), 0, 32);
     }
 
     // Patinhas dianteiras animadas
@@ -513,24 +768,35 @@ window.AdryanCharacter = (function () {
       ctx.drawImage(img, -headW / 2, 9 - headH, headW, headH);
     }
 
-    // COLEIRA EM PRIMEIRO PLANO (abraça a base do queixo naturalmente!)
-    ctx.strokeStyle =
-      outfitId === 'collar_gold' ? '#ffd43b' : outfitId === 'bandana' ? '#228be6' : '#c92a2a';
-    ctx.lineWidth = 6;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(-21, 5);
-    ctx.quadraticCurveTo(0, 15, 21, 5);
-    ctx.stroke();
+    // COLEIRA OU GOLA DA CAMISA EM PRIMEIRO PLANO (abraça a base do queixo naturalmente!)
+    if (JERSEYS[outfitId]) {
+      const j = JERSEYS[outfitId];
+      ctx.strokeStyle = j.collar;
+      ctx.lineWidth = 5.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-21, 5);
+      ctx.quadraticCurveTo(0, 15, 21, 5);
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle =
+        outfitId === 'collar_gold' ? '#ffd43b' : outfitId === 'bandana' ? '#228be6' : '#c92a2a';
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-21, 5);
+      ctx.quadraticCurveTo(0, 15, 21, 5);
+      ctx.stroke();
 
-    // Medalhinha dourada
-    ctx.fillStyle = '#ffd43b';
-    ctx.strokeStyle = '#9c6500';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.arc(0, 14, 5.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+      // Medalhinha dourada
+      ctx.fillStyle = '#ffd43b';
+      ctx.strokeStyle = '#9c6500';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, 14, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
 
     // Chapéu no Canvas
     if (hatId === 'party') {

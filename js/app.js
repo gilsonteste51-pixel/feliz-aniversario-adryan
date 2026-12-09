@@ -233,7 +233,9 @@
     if (adryanFaceImg.getAttribute('src') !== targetSrc) {
       adryanFaceImg.setAttribute('src', targetSrc);
     }
-    moodTextEl.textContent = mood.text;
+    if (moodTextEl) {
+      moodTextEl.textContent = mood.text;
+    }
 
     // Corpo do buldogue + coleira em primeiro plano (abraçando o pescoço)
     if (lastRenderedOutfit !== state.equipped.outfit || lastRenderedWag !== mood.wag) {
@@ -446,11 +448,14 @@
       const shopQuick = document.createElement('button');
       shopQuick.className = 'tray-item';
       shopQuick.innerHTML = `
-        <span class="tray-emoji">👑</span>
-        <span class="tray-name">Roupas</span>
-        <span class="tray-meta">Customizar</span>
+        <span class="tray-emoji">👕</span>
+        <span class="tray-name">Camisas</span>
+        <span class="tray-meta">Times & Look</span>
       `;
-      shopQuick.addEventListener('click', () => openShopModal());
+      shopQuick.addEventListener('click', () => {
+        activeShopTab = 'outfits';
+        openShopModal();
+      });
       roomTray.appendChild(shopQuick);
     } else if (state.room === 'medico') {
       CFG.MEDICINES.forEach((med) => {
@@ -825,7 +830,7 @@
     if (!meta) return;
 
     meta.list.forEach((item) => {
-      const owned = state.unlocked[meta.unKey].includes(item.id);
+      const owned = item.price === 0 || state.unlocked[meta.unKey].includes(item.id);
       const equipped = state.equipped[meta.eqKey] === item.id;
 
       const card = document.createElement('div');

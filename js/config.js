@@ -89,9 +89,17 @@ window.GAME_CONFIG = {
     { id: 'nerd', name: 'Óculos Smart', emoji: '👓', price: 65, desc: 'Buldogue intelectual.' },
   ],
 
-  // Loja: Roupas e Coleiras para o corpo de buldogue
+  // Loja: Roupas, Camisas de Futebol e Coleiras para o corpo de buldogue
   OUTFITS: [
     { id: 'collar_red', name: 'Coleira Vermelha', emoji: '🔴', price: 0, desc: 'Coleira clássica com medalha A.' },
+    { id: 'jersey_palmeiras', name: 'Camisa Palmeiras', emoji: '💚', price: 0, desc: 'Manto sagrado do Verdão! Presente grátis!' },
+    { id: 'jersey_brasil', name: 'Seleção Brasil', emoji: '🇧🇷', price: 30, desc: 'Amarelinha pentacampeã!' },
+    { id: 'jersey_argentina', name: 'Seleção Argentina', emoji: '🇦🇷', price: 40, desc: 'Listrada azul celeste e branca!' },
+    { id: 'jersey_portugal', name: 'Seleção Portugal', emoji: '🇵🇹', price: 40, desc: 'Vermelho e verde de campeão!' },
+    { id: 'jersey_franca', name: 'Seleção França', emoji: '🇫🇷', price: 40, desc: 'Azul marinho clássico dos Bleus!' },
+    { id: 'jersey_espanha', name: 'Seleção Espanha', emoji: '🇪🇸', price: 40, desc: 'Vermelho vibrante com amarelo!' },
+    { id: 'jersey_alemanha', name: 'Seleção Alemanha', emoji: '🇩🇪', price: 40, desc: 'Branca com faixa tricolor!' },
+    { id: 'jersey_italia', name: 'Seleção Itália', emoji: '🇮🇹', price: 40, desc: 'Azzurra clássica com tricolore!' },
     { id: 'bowtie', name: 'Gravata Borboleta', emoji: '🎀', price: 65, desc: 'Elegante para o parabéns!' },
     { id: 'bandana', name: 'Bandana Azul', emoji: '🧣', price: 70, desc: 'Cachorrinho descolado.' },
     { id: 'vip_shirt', name: 'Camisa Gordin', emoji: '👕', price: 110, desc: 'Estampa exclusiva GORDIN VIP!' },

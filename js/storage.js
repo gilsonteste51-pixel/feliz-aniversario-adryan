@@ -36,7 +36,7 @@ window.GameStorage = (function () {
       unlocked: {
         hats: ['none', 'party'],
         glasses: ['none'],
-        outfits: ['collar_red'],
+        outfits: ['collar_red', 'jersey_palmeiras'],
         themes: ['classic'],
       },
       // Itens atualmente equipados no Adryan buldogue
